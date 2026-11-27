@@ -288,7 +288,7 @@
 }
 
 .world-card p {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--t3);
   line-height: 1.6;
   margin-bottom: 1.25rem;
@@ -296,7 +296,7 @@
 
 .world-link {
   font-family: 'Geist Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   color: var(--t3);
 
   display: flex;
@@ -308,6 +308,125 @@
   padding: 5rem 0;
   border-bottom: 1px solid var(--line);
 }
+
+.experience-section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 1px;
+  margin-top: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.timeline-column,
+.education-column {
+  background: var(--bg-2);
+  padding: 2rem;
+}
+
+.timeline-column { border-right: 1px solid var(--line); }
+
+.career-row {
+  position: relative;
+  padding: 0 0 2rem 1.25rem;
+  border-left: 1px solid var(--line-s);
+}
+
+.career-row:last-child { padding-bottom: 0; }
+
+.career-row::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.35rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(168,196,184,0.08);
+}
+
+.career-row.upcoming::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232,213,163,0.08);
+}
+
+.career-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.career-role { color: var(--t1); font-size: 1.02rem; font-weight: 400; }
+.career-org { color: var(--t2); font-size: 0.92rem; margin-top: 0.12rem; }
+
+.career-date {
+  flex-shrink: 0;
+  color: var(--t3);
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.career-list { list-style: none; }
+
+.career-list li {
+  color: var(--t2);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-top: 0.35rem;
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.career-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--t3);
+}
+
+.education-card {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.education-school {
+  color: var(--t1);
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.education-degree { color: var(--t2); font-size: 0.92rem; line-height: 1.55; }
+.education-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+
+.small-list { list-style: none; }
+
+.small-list li {
+  color: var(--t2);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  font-weight: 300;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.small-list li:first-child { padding-top: 0; }
+.small-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.small-list strong { color: var(--t1); font-weight: 400; }
 
 .projects-row {
   display: grid;
@@ -351,7 +470,7 @@
 }
 
 .proj-desc {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--t3);
   line-height: 1.65;
   flex: 1;
@@ -414,12 +533,31 @@
   .projects-row {
     grid-template-columns: 1fr;
   }
+
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-column {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
 }
 
 @media (max-width: 560px) {
 
   .hero-name {
     font-size: clamp(2.8rem,12vw,3.5rem);
+  }
+
+  .career-heading {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .timeline-column,
+  .education-column {
+    padding: 1.25rem;
   }
 }
 
@@ -553,6 +691,91 @@
         <p>972.6 km on foot. Distance running and lifting. Both hurt. Both voluntary.</p>
         <span class="world-link">see stats <i class="fas fa-arrow-right"></i></span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="experience-section" id="experience">
+  <div class="container">
+    <span class="section-label">// experience &amp; education</span>
+    <h2 class="section-title">Education &amp <em>Work experience</em></h2>
+
+    <div class="experience-grid fade-up">
+      <div class="timeline-column">
+        <div class="career-row upcoming">
+          <div class="career-heading">
+            <div>
+              <div class="career-role">AI Intern</div>
+              <div class="career-org">Simon India Limited · Adventz Group · Gurugram, India</div>
+            </div>
+            <span class="career-date">Dec 2026 – Mar 2027</span>
+          </div>
+          <ul class="career-list">
+            <li>Incoming AI Intern with the Technology &amp; Innovation Department.</li>
+          </ul>
+        </div>
+
+        <div class="career-row">
+          <div class="career-heading">
+            <div>
+              <div class="career-role">SEO Intern</div>
+              <div class="career-org">NY Softech India Private Limited · Chandigarh, India</div>
+            </div>
+            <span class="career-date">May – Jun 2026</span>
+          </div>
+          <ul class="career-list">
+            <li>Conducted keyword research with Ahrefs and Google Ads Keyword Planner.</li>
+            <li>Worked on metadata optimization, keyword mapping, and content structuring.</li>
+            <li>Applied E-E-A-T principles and used Microsoft Clarity to improve website usability and SEO.</li>
+          </ul>
+        </div>
+
+        <div class="career-row">
+          <div class="career-heading">
+            <div>
+              <div class="career-role">Design Lead</div>
+              <div class="career-org">Socrates Philosophy Club · Chennai, India</div>
+            </div>
+            <span class="career-date">Jul 2025 – May 2026</span>
+          </div>
+          <ul class="career-list">
+            <li>Led a team of 18 designers across branding and visual assets for six campus events.</li>
+            <li>Coordinated design workflows for events reaching more than 100 attendees.</li>
+          </ul>
+        </div>
+
+        <div class="career-row">
+          <div class="career-heading">
+            <div>
+              <div class="career-role">NSS Volunteer</div>
+              <div class="career-org">National Service Scheme · Chengalpattu, Tamil Nadu</div>
+            </div>
+            <span class="career-date">Feb 2026</span>
+          </div>
+          <ul class="career-list">
+            <li>Conducted digital literacy sessions and participated in community outreach during an NSS camp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="education-column">
+        <span class="section-label">// education</span>
+        <div class="education-card">
+          <h3 class="education-school">Vellore Institute of Technology</h3>
+          <p class="education-degree">B.Tech in Computer Science &amp; Engineering<br>AI &amp; ML specialization</p>
+          <div class="education-meta">
+            <span class="tag cool">CGPA: 8.17 / 10</span>
+            <span class="tag warm">Expected 2027</span>
+          </div>
+        </div>
+
+        <span class="section-label">// certifications</span>
+        <ul class="small-list">
+          <li><strong>Oracle</strong> · OCI Data Science Professional</li>
+          <li><strong>Cisco</strong> · Data Analytics Essentials</li>
+          <li><strong>freeCodeCamp</strong> · Responsive Web Design</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
